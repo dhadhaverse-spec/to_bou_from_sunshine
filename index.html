@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>তোমার জন্য একটা রাত</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#12163b;--deep:#090b22;--gold:#ffd27a;--rose:#ff7a9c;--paper:#fff6e6;--ink:#2a2147}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0,#2b2f6e,var(--sky) 45%,var(--deep));color:var(--paper);font:17px/1.7 "Hind Siliguri",sans-serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:430px;margin:auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:40px 24px}
+h1,h2,.big{font-family:"Tiro Bangla",serif;font-weight:400;line-height:1.35}
+h1{font-size:2.5rem;color:var(--gold)} h2{font-size:1.9rem;color:var(--gold)}
+.big{font-size:1.7rem;color:var(--rose)}
+button{font:600 1rem "Hind Siliguri",sans-serif;cursor:pointer;border:0;border-radius:40px;padding:13px 26px;background:var(--gold);color:var(--ink);align-self:center}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.row{align-self:stretch;border-radius:14px;background:#ffffff12;color:var(--paper);text-align:left;font-weight:400}
+.row.on{background:var(--paper);color:var(--ink)}
+.moon{width:90px;height:90px;border-radius:50%;margin:auto;box-shadow:-22px 12px 0 0 var(--gold);transform:translate(14px,-8px)}
+.env{align-self:center;width:250px;height:165px;padding:0;border-radius:10px;background:linear-gradient(160deg,transparent 49.5%,#e8a9b8 50%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49.5%,#e8a9b8 50%) right/50% 100% no-repeat,#f6c3cd;font-size:3rem;animation:wig 1.6s infinite}
+@keyframes wig{80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}}
+.face{width:170px;height:170px;border-radius:50%;object-fit:cover;align-self:center;border:4px solid var(--gold);box-shadow:0 0 50px #ffd27a88}
+.letter{background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 22px;text-align:left;white-space:pre-line;font-family:"Tiro Bangla",serif}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.fall{position:fixed;top:-20px;z-index:2;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+canvas{width:100%;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
+.curtain{position:fixed;top:0;bottom:0;width:51%;z-index:5;background:repeating-linear-gradient(90deg,#5c0a28 0 18px,#a3184a 38px,#5c0a28 56px);transition:transform 1.8s ease-in-out;box-shadow:0 0 40px #000}
+main>*{animation:in .7s both}main>:nth-child(2){animation-delay:.15s}main>:nth-child(3){animation-delay:.3s}main>:nth-child(4){animation-delay:.45s}main>.env{animation:wig 1.6s infinite}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.shoot{position:fixed;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff);animation:sh 1.2s ease-in forwards}
+@keyframes sh{from{transform:rotate(28deg)}to{opacity:0;transform:rotate(28deg) translateX(420px)}}
+.sky{position:relative;height:360px;align-self:stretch}.sky button{position:absolute;background:none;padding:8px;font-size:2rem}
+.scratch{position:relative;align-self:stretch;min-height:190px;display:grid;place-items:center;background:var(--paper);color:var(--ink);border-radius:16px;padding:20px}
+.scratch canvas{position:absolute;inset:0;height:100%;touch-action:none;border-radius:16px}
+#m{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:6;padding:8px 14px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ✏️ শুধু এই অংশটা নিজের মতো বদলাও
+const C={
+ her:"প্রিয় বউ", me:"তোমার Sunshine ",
+ photo:"photo.jpeg",
+ award:"বর্ষসেরা প্রিয় মানুষ ২০২৬",
+ nominees:["আমার মোবাইল","আমার নরম বালিশ"],
+ reasons:["আমাকে অনেক ভালোবাসার জন্য❤️","আমার সব বকবক ধৈর্য ধরে শোনার জন্য🥺","ডেলুলু হয়ে বুড়া মানুষকে হ্যান্ডসাম বলার জন্য 🫣"],
+ stats:[["আমাকে হাসিয়েছ","অগণিত বার"],["ভালোবেসেছো","৯৯৯+ বার"],["তোমাকে মিস করেছি","প্রতিদিন"]],
+ secret:"২০২৮ এর মার্চে কিন্তু বিয়ে করছি ইনশাআল্লাহ",
+ letter:"প্রিয় অরিন,\n\nএই বছরের সবচেয়ে সুন্দর অংশটা ছিলে তুমি। তাই বছর শেষ হওয়ার আগেই এআই এর সহায়তায় জামাইর পক্ষ থেকে একটু ভালোবাসা আরকি।\n\nআগামী বছরগুলোতেও পাশে থেকো।"
+};
+
+const app=document.getElementById('app');
+for(let i=0;i<70;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;document.body.append(s)}
+const img=new Image();img.src=C.photo;
+const face=()=>img.naturalWidth?`<img class="face" src="${C.photo}" alt="${C.her}">`:`<div class="big" style="font-size:5rem">👑</div>`;
+function rain(){for(let i=0;i<50;i++){const f=document.createElement('span');f.className='fall';f.textContent=['✨','🌸','💛','⭐'][i%4];f.style.left=Math.random()*100+'%';f.style.animationDelay=Math.random()*1.5+'s';document.body.append(f);setTimeout(()=>f.remove(),5500)}}
+function show(html,next,label){app.innerHTML=html+(next?`<button id="n">${label}</button>`:'');if(next)document.getElementById('n').onclick=next;scrollTo(0,0)}
+
+const start=()=>show(`<div class="moon"></div><p>আজকের রাতের সব তারা জড়ো হয়েছে একজনের জন্য</p><h1>${C.her}</h1><p>আয়োজনে ${C.me}</p>`,open_,'পর্দা ওঠাও');
+const noms=()=>show(`<h2>${C.award}</h2><p>মনোনীত যারা</p>${[C.nominees[0],C.her,C.nominees[1]].map(n=>`<div class="big">${n}</div>`).join('')}`,envelope,'ফলাফল জানতে চাই');
+function envelope(){show(`<h2>এবং পুরস্কার পাচ্ছে…</h2><button class="env" id="e" aria-label="খাম খোলো">💌</button><p>খামটা ছুঁয়ে খোলো</p>`);document.getElementById('e').onclick=winner}
+function winner(){show(`<p>বিজয়ী</p>${face()}<h1>${C.her}</h1><p>${C.award}</p>`,why,'কেন আমি জিতলাম?');rain()}
+function why(){show(`<h2>কেন জিতলে?</h2><p>প্রতিটা কারণ ছুঁয়ে দেখো</p>${C.reasons.map((r,i)=>`<button class="row">🤍 কারণ ${'১২৩৪৫৬'[i]}</button>`).join('')}`,game,'একটা খেলা খেলবে?');
+ app.querySelectorAll('.row').forEach((b,i)=>b.onclick=()=>{b.classList.add('on');b.textContent='❤️ '+C.reasons[i]})}
+const stats=()=>show(`<h2>২০২৬ এক নজরে</h2>${C.stats.map(s=>`<div><p>${s[0]}</p><div class="big">${s[1]}</div></div>`).join('')}`,letter,'একটা চিঠি আছে');
+const letter=()=>show(`<h2>তোমাকে লেখা</h2><div class="letter">${C.letter}\n\n— ${C.me}</div>`,scratch,'গোপন উপহার দেখো');
+async function cert(){
+ show(`<canvas id="c" width="900" height="1200"></canvas><button id="s">ছবি হিসেবে সেভ করো</button>`,start,'আবার দেখো');rain();
+ await document.fonts.load('60px "Tiro Bangla"',C.her+C.award);
+ const cv=document.getElementById('c'),x=cv.getContext('2d');
+ x.fillStyle='#12163b';x.fillRect(0,0,900,1200);
+ x.strokeStyle='#ffd27a';x.lineWidth=6;x.strokeRect(35,35,830,1130);
+ x.textAlign='center';
+ const t=(s,y,size,col)=>{x.fillStyle=col;x.font=`${size}px "Tiro Bangla",serif`;x.fillText(s,450,y,780)};
+ t('সম্মাননা স্মারক',150,52,'#fff6e6');
+ if(img.naturalWidth){const m=Math.min(img.width,img.height);x.save();x.beginPath();x.arc(450,450,220,0,7);x.clip();x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,230,230,440,440);x.restore()}else t('👑',520,220,'#ffd27a');
+ t(C.her,800,90,'#ffd27a');t(C.award,900,50,'#ff7a9c');t('ভালোবাসাসহ, '+C.me,1070,40,'#fff6e6');
+ document.getElementById('s').onclick=()=>{try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='award.png';a.click()}catch(e){alert('ছবিটার স্ক্রিনশট নিয়ে রাখো')}}
+}
+let ac,timer,n=0;
+const m=document.createElement('button');m.id='m';m.textContent='🔇';m.setAttribute('aria-label','সুর চালু বা বন্ধ');document.body.append(m);
+function music(){if(timer){clearInterval(timer);timer=0;m.textContent='🔇';return}
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();m.textContent='🔊';
+ timer=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=[262,330,392,494,440,392,330,294][n++%8];g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.3)},420)}
+m.onclick=music;
+function open_(){if(!timer)music();const c=[0,1].map(i=>{const d=document.createElement('div');d.className='curtain';d.style[i?'right':'left']=0;document.body.append(d);return d});noms();
+ setTimeout(()=>c.forEach((d,i)=>d.style.transform=`translateX(${i?101:-101}%)`),500);setTimeout(()=>c.forEach(d=>d.remove()),2500)}
+function game(){let got=0;show(`<h2>৭টা তারা ধরো</h2><p id="p">প্রতিটা তারায় একটা করে ভালোবাসা</p><div class="sky" id="k"></div>`);
+ const k=document.getElementById('k'),words=['হাসি','মায়া','যত্ন','সাহস','শান্তি','বিশ্বাস','তুমি'];
+ const add=()=>{const b=document.createElement('button');b.textContent='⭐';b.setAttribute('aria-label','তারা');b.style.left=Math.random()*80+'%';b.style.top=Math.random()*80+'%';k.append(b);
+ b.onclick=()=>{document.getElementById('p').textContent=`${words[got]} 💛 (${++got}/7)`;b.remove();if(got<7)add();else{rain();k.innerHTML='<p class="big">সব তারা এখন তোমার</p><button id="g">পরেরটা দেখো</button>';document.getElementById('g').onclick=stats}}};add()}
+function scratch(){show(`<h2>ঘষে দেখো</h2><div class="scratch"><p class="big" style="color:#a3184a">${C.secret}</p><canvas id="sc"></canvas></div>`,ask,'আরেকটা প্রশ্ন আছে');
+ const c=document.getElementById('sc');c.style.animation='none';c.width=c.offsetWidth;c.height=c.offsetHeight;const x=c.getContext('2d');x.fillStyle='#c9a24e';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2a2147';x.font='22px sans-serif';x.textAlign='center';x.fillText('✨ এখানে আঙুল ঘষো ✨',c.width/2,c.height/2);
+ x.globalCompositeOperation='destination-out';c.onpointermove=c.onpointerdown=e=>{const b=c.getBoundingClientRect();x.beginPath();x.arc(e.clientX-b.left,e.clientY-b.top,26,0,7);x.fill()}}
+function ask(){show(`<h2>সামনের বছরগুলোতেও পাশে থাকবে?</h2><button id="y">হ্যাঁ, থাকবো ❤️</button><button id="no" style="position:relative">না</button>`);
+ const y=document.getElementById('y'),no=document.getElementById('no');let z=1;
+ no.onpointerdown=no.onclick=()=>{no.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*160-40}px)`;y.style.transform=`scale(${z=Math.min(z+.12,1.6)})`};
+ y.onclick=()=>{show(`<div class="big" style="font-size:5rem">🥹</div><h1>জানতাম!</h1>`,cert,'তোমার পুরস্কার নাও');rain()}}
+addEventListener('pointerdown',e=>{const h=document.createElement('span');h.textContent='💗';h.style.cssText=`position:fixed;left:${e.clientX-8}px;top:${e.clientY-12}px;pointer-events:none;z-index:7;transition:1s`;document.body.append(h);requestAnimationFrame(()=>requestAnimationFrame(()=>{h.style.transform='translateY(-60px)';h.style.opacity=0}));setTimeout(()=>h.remove(),1100)});
+setInterval(()=>{const d=document.createElement('i');d.className='shoot';d.style.left=Math.random()*70+'%';d.style.top=Math.random()*40+'%';document.body.append(d);setTimeout(()=>d.remove(),1300)},3500);
+start();
+</script>
+</body>
+</html>
